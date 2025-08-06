@@ -1,0 +1,46 @@
+.card-container {
+  perspective: 1000px;
+  width: 100%;
+  max-width: 300px;
+  height: 180px; /* reduced height */
+  margin: 0 auto;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease-in-out;
+  cursor: pointer;
+}
+
+.card-container:hover .card {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1); /* lighter shadow */
+  padding: 0.5rem; /* reduced padding */
+  box-sizing: border-box;
+  
+  font-size: 0.9rem; /* slightly smaller font */
+  line-height: 1.2;
+}
+
+.card-front {
+  z-index: 2;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  color: #333;
+  
+}
